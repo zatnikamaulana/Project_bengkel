@@ -12,7 +12,14 @@ class Home extends BaseController
 {
     public function index()
     {
-        return view('User/v_home');
+        $jasaModel = new JasaModel();
+
+        $data['jasa'] = $jasaModel
+            ->where('status', 'aktif')
+            ->orderBy('id_jasa', 'ASC')
+            ->findAll();
+
+        return view('User/v_home', $data);
     }
 
     public function about()
